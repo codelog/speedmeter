@@ -49,6 +49,7 @@ npx serve dist
 | `src/js/start.js` | Start screen and location permission diagnostics |
 | `src/js/dial.js` | Mounts the selected skin and animates the needle |
 | `src/js/skins/` | One file per skin |
+| `wrangler.jsonc` | Cloudflare deployment settings |
 | `public/` | Icons, web manifest and service worker, copied as is |
 | `fonts/` | Subset of Orbitron, used by the Futurista skin |
 
@@ -63,8 +64,18 @@ npx serve dist
 
 ## Deployment
 
-The site is static. On Cloudflare Pages use `npm run build` as the build command and
-`dist` as the output directory.
+The site is static and runs on Cloudflare Workers with static assets. `wrangler.jsonc`
+points to `dist/`, and its `name` must match the name of the Worker in the dashboard.
+
+The Worker is connected to this repository:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `production` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Merging into `production` publishes a new version.
 
 Before each release, raise the major number of `version` in `package.json`. The app shows
 it on the start screen and in the settings, so you can tell which version a phone runs.

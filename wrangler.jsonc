@@ -1,0 +1,9 @@
+{
+  // Must match the name of the Worker in the Cloudflare dashboard
+  "name": "speed-ar-0072027",
+  "compatibility_date": "2026-12-01",
+  // Static site: publish the build output, no Worker script needed
+  "assets": {
+    "directory": "./dist"
+  }
+}
