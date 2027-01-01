@@ -1,0 +1,46 @@
+main{height:var(--h,100%);position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1000px;margin:auto}
+main>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#state{margin:0;color:var(--dim);font-size:15px}
+#openHist{color:var(--blue);flex:none;padding-right:0}
+#stage{position:relative}
+#dial{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+#openCfg{position:absolute;top:0;left:0}
+/* Gap at the bottom of the dial; screen.js computes --fy from the drawn size */
+#full{position:absolute;left:50%;top:var(--fy,90%);transform:translate(-50%,-50%)}
+#swipe{position:absolute;left:0;right:0;bottom:16px;z-index:2;margin:0 auto;width:max-content;max-width:90%;padding:8px 14px;border-radius:12px;background:var(--card2);font-size:14px;text-align:center;pointer-events:none}
+dl{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;margin:0;padding:12px 4px;text-align:center}
+dl div+div{border-left:1px solid var(--line)}
+dt{white-space:nowrap;font-size:13px;color:var(--dim)}
+dd{margin:2px 0 0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.trip{display:flex;gap:10px}
+.trip button{flex:1;min-height:58px;border-radius:var(--rad);font-size:18px;font-weight:600}
+body.hud main{transform:scaleX(-1)}
+
+/* Landscape: screen.js sets .land, on a real rotation or from the setting */
+.land main{max-width:1300px;grid-template-columns:minmax(0,1fr) clamp(216px,26%,280px);grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr);gap:6px 14px;padding-top:4px;padding-bottom:4px}
+.land #stage{grid-row:1/-1;grid-column:1;height:calc(var(--h) - 8px)}
+.land #openCfg{top:8px}
+.land main>header{grid-row:2}.land dl{grid-row:3}.land .trip{grid-row:4;margin-top:6px}
+.land main>:not(#stage){grid-column:2}
+.land #state{font-size:13px}.land #openHist{font-size:15px}
+.land dl{grid-template-columns:1fr 1fr;padding:4px}
+.land dl div{padding:5px 0}
+.land dl div:nth-child(3){border-left:0}
+.land dl div:nth-child(n+3){border-top:1px solid var(--line)}
+.land dt{font-size:12px}.land dd{font-size:18px;margin:0}
+.land .trip{gap:8px}
+.land .trip button{min-height:48px;font-size:16px}
+
+/* Rotated from the setting while the phone is in portrait */
+.rot main,.rot .sheet,.rot #ask{position:fixed;top:50%;left:50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
+.rot main{width:var(--w);height:var(--h);padding:4px max(16px,env(safe-area-inset-bottom)) 4px max(16px,env(safe-area-inset-top))}
+.rot body.hud main{transform:translate(-50%,-50%) rotate(90deg) scaleX(-1)}
+
+/* Expanded: dial only. The page is taller than the screen so that scrolling makes Safari hide its bar */
+.big main{display:block;position:fixed;top:0;left:0;right:0;max-width:none;margin:0}
+.big main>:not(#stage):not(#swipe),.big #openCfg{display:none}
+.big #stage{width:100%;height:100%}
+.big.rot main{top:50%;left:50%;right:auto}
+.big.slide,.big.slide body{height:auto;overflow:visible}
+.big.slide body{min-height:calc(100vh + 400px);touch-action:pan-y}
+.land #swipe{right:auto;left:16px;max-width:140px;text-align:left}

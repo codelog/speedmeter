@@ -1,0 +1,13 @@
+{
+  "name": "velocimetro",
+  "version": "7.0.0",
+  "description": "Velocímetro GPS como app web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

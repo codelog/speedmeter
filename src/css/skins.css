@@ -1,0 +1,67 @@
+@font-face{font-family:Orbitron;font-weight:400 900;src:url(data:font/woff2;base64,ORBITRON) format("woff2")}
+.dial text{fill:var(--ink);text-anchor:middle;font-family:-apple-system,"SF Pro Rounded",ui-rounded,system-ui,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.dial .big{stroke:var(--ink)}.dial .small{stroke:var(--dim)}
+.dial .warn{stroke:var(--warn)}.dial .lim{stroke:var(--needle)}
+.dial .needle{fill:var(--needle)}
+.dial .unit{fill:var(--dim);font-size:24px}
+
+.clasico .num{font-size:128px;font-weight:700;letter-spacing:-4px}
+.clasico .num.tres{font-size:108px}
+
+/* Dual: analog gauge */
+body[data-skin=dual]{--bg:#0c0d0f;--card:#1d1f23;--card2:#2b2e33;--line:#3a3d43}
+.dual{--alt:#58b4f5;--lcd:#ffa62b}
+.dual .big{stroke:#ffc24d}.dual .small{stroke:#e8683a}
+.dual .needle{fill:#ff8a1f}.dual .shade{fill:#c9480c}
+.dual .inner{stroke:var(--alt)}.dual .it{fill:var(--alt);font-size:12px;font-weight:600}
+.dual .iu{fill:var(--alt);font-size:12px;font-weight:600}
+.dual .lcd{fill:#060607}
+.dual .num{fill:var(--lcd);font-size:47px;font-weight:700;letter-spacing:-1px}
+.dual .num.tres{font-size:43px}
+.dual .unit{fill:var(--lcd);font-size:13px;font-weight:600}
+.dual .odo{fill:var(--lcd);font-size:13px;font-weight:600}
+body[data-skin=dual] #full{background:none}
+
+/* Futurista: space cockpit */
+body[data-skin=futurista]{--bg:#02050d;--card:rgba(9,30,50,.82);--card2:#12283f;--line:#1f4360;--dim:#9cc3d6;--blue:#5fe6ff;--green:#3be8ff;--rad:4px}
+body[data-skin=futurista] main::before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;transition:opacity .9s;--dome:25vmax;background:
+ radial-gradient(circle 90vmax at 50% calc(100% + 90vmax - var(--dome)),#041626 0,#062338 88%,#0b4568 96%,#1e8fc0 98.9%,#9ff4ff 99.6%,rgba(70,210,255,.45) 100%,rgba(40,150,230,.18) 103%,transparent 112%),
+ radial-gradient(60% 38% at 82% 12%,rgba(190,70,160,.20),transparent),radial-gradient(70% 40% at 10% 38%,rgba(40,110,220,.20),transparent),
+ radial-gradient(1.3px 1.3px at 42% 20%,#fff,transparent),radial-gradient(0.8px 0.8px at 10% 69%,#bfefff,transparent),radial-gradient(1.3px 1.3px at 75% 8%,#fff,transparent),radial-gradient(1.3px 1.3px at 5% 12%,#ffe2c4,transparent),radial-gradient(0.8px 0.8px at 9% 31%,#ffe2c4,transparent),radial-gradient(0.8px 0.8px at 8% 73%,#fff,transparent),
+ radial-gradient(1.3px 1.3px at 81% 81%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 75%,#fff,transparent),radial-gradient(1.3px 1.3px at 29% 6%,#fff,transparent),radial-gradient(1px 1px at 38% 54%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 14% 75%,#fff,transparent),
+ radial-gradient(1.3px 1.3px at 48% 13%,#fff,transparent),radial-gradient(1.3px 1.3px at 73% 8%,#fff,transparent),radial-gradient(1.3px 1.3px at 64% 88%,#ffe2c4,transparent),radial-gradient(1.3px 1.3px at 41% 60%,#ffe2c4,transparent),radial-gradient(1px 1px at 47% 39%,#fff,transparent),radial-gradient(0.8px 0.8px at 90% 32%,#bfefff,transparent),
+ radial-gradient(1px 1px at 68% 64%,#ffe2c4,transparent),radial-gradient(0.8px 0.8px at 37% 78%,#fff,transparent),radial-gradient(1px 1px at 66% 54%,#bfefff,transparent),radial-gradient(1.3px 1.3px at 20% 63%,#fff,transparent),radial-gradient(2.2px 2.2px at 86% 10%,#bfefff,transparent),radial-gradient(1px 1px at 44% 89%,#ffe2c4,transparent),
+ radial-gradient(0.8px 0.8px at 75% 59%,#fff,transparent),radial-gradient(1.8px 1.8px at 35% 61%,#fff,transparent),radial-gradient(1px 1px at 8% 90%,#ffe2c4,transparent),radial-gradient(1.8px 1.8px at 37% 50%,#bfefff,transparent),radial-gradient(1px 1px at 3% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 79% 15%,#fff,transparent),
+ radial-gradient(1px 1px at 28% 37%,#fff,transparent),radial-gradient(2.2px 2.2px at 51% 51%,#ffe2c4,transparent),radial-gradient(1.3px 1.3px at 11% 22%,#ffe2c4,transparent),radial-gradient(1px 1px at 71% 36%,#ffe2c4,transparent),radial-gradient(1.8px 1.8px at 71% 36%,#ffe2c4,transparent),radial-gradient(1.3px 1.3px at 46% 88%,#fff,transparent),
+ radial-gradient(1px 1px at 20% 11%,#fff,transparent),radial-gradient(1px 1px at 30% 85%,#fff,transparent),radial-gradient(1px 1px at 63% 76%,#bfefff,transparent),radial-gradient(1px 1px at 37% 1%,#ffe2c4,transparent),radial-gradient(1.3px 1.3px at 69% 48%,#bfefff,transparent),radial-gradient(2.2px 2.2px at 17% 89%,#fff,transparent),
+ radial-gradient(2.2px 2.2px at 59% 88%,#ffe2c4,transparent),radial-gradient(1.3px 1.3px at 51% 52%,#fff,transparent),radial-gradient(1.3px 1.3px at 62% 82%,#fff,transparent),radial-gradient(1px 1px at 25% 9%,#ffe2c4,transparent)}
+.land body[data-skin=futurista] main::before{--dome:2.5vmax}
+.big:not(.land) body[data-skin=futurista] main::before{--dome:17vmax}
+body[data-skin=futurista] .trip button,body[data-skin=futurista] .ico{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+body[data-skin=futurista] main dl{border:1px solid var(--line)}
+.futurista{--lit:#3be8ff;--mid:#4d8dff;--hot:#ff4d6d}
+.futurista text{font-family:Orbitron,system-ui,sans-serif}
+.futurista .s{fill:var(--lit);opacity:.15}.futurista .s.w{fill:var(--mid);opacity:.36}.futurista .s.l{fill:var(--hot);opacity:.34}
+.futurista .s.on{opacity:1}
+.futurista .ring{fill:none;stroke:var(--lit)}
+.futurista .lab{font-size:13px;font-weight:600;fill:var(--ink);opacity:.85}
+.futurista .num{font-size:100px;font-weight:700}
+.futurista .num.tres{font-size:76px}
+.futurista .glow{fill:var(--lit);opacity:.22}
+.futurista .unit{fill:var(--lit);font-size:18px;font-weight:600;letter-spacing:5px}
+#skins .futurista{background:radial-gradient(120% 70% at 50% 115%,#135780,#02050d 75%)}
+#skins .dial{--bg:#000;--ink:#fff;--dim:#a1a1a8;--needle:#ff453a;--warn:#1c8fc6}
+
+/* Alerts: kept last so they override any skin */
+body.near{--bg:#006699;--card:#004d75;--card2:#003a59;--dim:#d3ebf7;--line:#33809f;--needle:#fff;--blue:#fff}
+body.over{--bg:#a8120b;--card:#7d0d08;--card2:#5c0905;--dim:#ffd9d6;--line:#a33a35;--needle:#fff;--blue:#fff}
+body.near[data-skin]{--bg:#006699;--card:#004d75;--card2:#003a59;--dim:#d3ebf7;--line:#33809f;--blue:#fff}
+body.over[data-skin]{--bg:#a8120b;--card:#7d0d08;--card2:#5c0905;--dim:#ffd9d6;--line:#a33a35;--blue:#fff}
+body.over,.over .card{transition-duration:.25s}
+.near #dial .warn,.over #dial .warn{stroke:var(--ink);opacity:.45}
+.near #dial.dual,.over #dial.dual{--alt:#fff;--lcd:#fff}
+.near #dial.dual .big,.over #dial.dual .big,.near #dial.dual .small,.over #dial.dual .small{stroke:#fff}
+.near #dial .needle,.over #dial .needle{fill:#fff}.near #dial .shade,.over #dial .shade{fill:#cfd3d8}
+.near #dial .face{fill:#004d75}.over #dial .face{fill:#7d0d08}
+.near #dial.futurista,.over #dial.futurista{--lit:#fff;--mid:#fff;--hot:#fff}
+body.near[data-skin=futurista] main::before,body.over[data-skin=futurista] main::before{opacity:.25}
